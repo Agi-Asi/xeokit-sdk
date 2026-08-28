@@ -434,7 +434,7 @@ export const createLightSetup = function(programVariables, lightsState) {
             position:  programVariables.createUniform("vec3", `lightPos${i}`, (set) => set(lights[i].pos)),
             direction: programVariables.createUniform("vec3", `lightDir${i}`, (set) => set(lights[i].dir)),
 
-            shadowProjMatrix: programVariables.createUniform("mat4", `shadowProjMatrix${i}`, (set) => set(lights[i].getShadowViewMatrix())),
+            shadowProjMatrix: programVariables.createUniform("mat4", `shadowProjMatrix${i}`, (set) => set(lights[i].getShadowProjMatrix())),
             shadowViewMatrix: programVariables.createUniform("mat4", `shadowViewMatrix${i}`, (set) => set(lights[i].getShadowViewMatrix())),
             shadowMap:        programVariables.createUniform("sampler2D", `shadowMap${i}`, (set) => set(lights[i].getShadowRenderBuf().colorTextures[0]))
         };
