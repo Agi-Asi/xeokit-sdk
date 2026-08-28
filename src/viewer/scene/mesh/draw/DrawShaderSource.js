@@ -336,13 +336,14 @@ export const DrawShaderSource = function(meshDrawHash, programVariables, geometr
                             src.push("shadow = 0.0;");
                             src.push("for (int x = -3; x <= 3; x++) {");
                             src.push("  for (int y = -3; y <= 3; y++) {");
-                            src.push(`      float texelDepth = dot(texture(${light.getShadowMap()}, ${vDirectionals[i].vShadowPosFromLight}.xy + vec2(x, y) * texelSize), bitShift);`);
+                            src.push(`      float texelDepth = dot(texture(${light.shadowParameters.getShadowMap()}, ${vDirectionals[i].vShadowPosFromLight}.xy + vec2(x, y) * texelSize), bitShift);`);
                             src.push(`      if (fragmentDepth < texelDepth) {`);
                             src.push("          shadow += 1.0;");
                             src.push("      }");
                             src.push("  }");
                             src.push("}");
-                            src.push("shadow /= 9.0;");
+                            // 7x7 = 49 PCF samples
+                            src.push("shadow /= 49.0;");
                         }
                         src.push(`vec3 lightColor${i} = ${light.getColor()}${light.shadowParameters ? (" * " + "shadow") : ""};`);
                         src.push(`vec3 lightDirection${i} = ${light.isViewSpace ? light.getDirection(null, vViewPosition) : vDirectionals[i].vViewLightReverseDir};`);
