@@ -358,6 +358,8 @@ class Entity {
      *
      * Each element of the color is in range ````[0..1]````.
      *
+     * Set to ````undefined```` to reset the colorize to its initial value (no colorize).
+     *
      * @type {Number[]}
      * @abstract
      */
@@ -381,6 +383,8 @@ class Entity {
      * Sets the Entity's opacity factor, multiplies by the Entity's rendered fragment alphas.
      *
      * This is a factor in range ````[0..1]````.
+     *
+     * Set to ````undefined```` to reset the opacity to its initial value (fully opaque).
      *
      * @type {Number}
      * @abstract

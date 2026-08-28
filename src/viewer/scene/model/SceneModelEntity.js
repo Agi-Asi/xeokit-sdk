@@ -531,6 +531,8 @@ export class SceneModelEntity {
      *
      * Each element of the color is in range ````[0..1]````.
      *
+     * Set to ````undefined```` to reset the colorize to its initial value (no colorize).
+     *
      * @type {Number[]}
      */
     set colorize(color) { // [0..1, 0..1, 0..1]
@@ -573,6 +575,8 @@ export class SceneModelEntity {
      * Sets the SceneModelEntity's opacity factor.
      *
      * This is a factor in range ````[0..1]```` which multiplies by the rendered fragment alphas.
+     *
+     * Set to ````undefined```` to reset the opacity to its initial value (fully opaque).
      *
      * @type {Number}
      */
