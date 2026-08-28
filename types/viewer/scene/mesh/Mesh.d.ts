@@ -2,6 +2,7 @@ import { Component } from "../Component";
 import { Entity } from "../Entity";
 import { Geometry } from "../geometry/Geometry";
 import { EdgeMaterial, EmphasisMaterial, Material } from "../materials";
+import { Node } from "../nodes";
 
 export declare type MeshConfiguration = {
   /** Optional ID, unique among all components in the parent scene, generated automatically when omitted. */
