@@ -327,6 +327,17 @@ class GLTFLoaderPlugin extends Plugin {
      * This feature has been tested with loaders.gl 4.3.4 version.
      * Because loaders.gl is supplied externally, xeokit cannot guarantee compatibility with all loaders.gl versions.
      * @returns {Entity} Entity representing the model, which will have {@link Entity#isModel} set ````true```` and will be registered by {@link Entity#id} in {@link Scene#models}
+     *
+     * When loading fails, e.g. because the file can't be fetched, or its content can't be parsed, the model fires an ````"error"```` event,
+     * the error message as its value. You can subscribe to that event using {@link Component#on} to be notified of load failures:
+     *
+     * ````javascript
+     * const sceneModel = gltfLoader.load({ id: "myModel", src: "model.glb" });
+     * sceneModel.on("error", (msg) => {
+     *     console.error("Failed to load model: " + msg);
+     *     sceneModel.destroy();
+     * });
+     * ````
      */
     load(params = {}) {
         if (params.id && this.viewer.scene.components[params.id]) {

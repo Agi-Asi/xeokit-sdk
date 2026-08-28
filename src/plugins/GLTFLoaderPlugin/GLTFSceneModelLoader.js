@@ -109,10 +109,18 @@ function parseGLTF(plugin, src, gltf, metaModelJSON, options, sceneModel, ok, er
     const spinner = plugin.viewer.scene.canvas.spinner;
     spinner.processes++;
     const loadersGl = options.loadersGl;
-    (loadersGl ? loadersGl.core.parse : parse)(gltf, loadersGl ? loadersGl.gltf.GLTFLoader : GLTFLoader, {
-        ...(options.parseOptions || { }),
-        baseUri: options.basePath
-    }).then((gltfData) => {
+    const errorOut = (err) => {
+        // Avoid leaving the spinner stuck in the "processing" state
+        spinner.processes--;
+        if (error) {
+            error(err instanceof Error ? err.message : (err || "Failed to parse glTF"));
+        }
+    };
+    try {
+        (loadersGl ? loadersGl.core.parse : parse)(gltf, loadersGl ? loadersGl.gltf.GLTFLoader : GLTFLoader, {
+            ...(options.parseOptions || { }),
+            baseUri: options.basePath
+        }).then((gltfData) => {
         const processedGLTF = (loadersGl ? loadersGl.gltf.postProcessGLTF : postProcessGLTF)(gltfData);
         const ctx = {
             src: src,
@@ -156,9 +164,10 @@ function parseGLTF(plugin, src, gltf, metaModelJSON, options, sceneModel, ok, er
         }
         spinner.processes--;
         ok();
-    }).catch((err) => {
-        if (error) error(err);
-    });
+    }).catch(errorOut);
+    } catch (err) {
+        errorOut(err);
+    }
 }
 
 function loadTextures(ctx) {
