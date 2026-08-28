@@ -2016,6 +2016,8 @@ export class SceneModel extends Component {
      *
      * Each element of the color is in range ````[0..1]````.
      *
+     * Set to ````undefined```` to reset the colorize to its initial value (no colorize).
+     *
      * @type {Number[]}
      */
     set colorize(colorize) {
@@ -2040,6 +2042,8 @@ export class SceneModel extends Component {
      * Sets the opacity factor for this SceneModel.
      *
      * This is a factor in range ````[0..1]```` which multiplies by the rendered fragment alphas.
+     *
+     * Set to ````undefined```` to reset the opacity to its initial value (fully opaque).
      *
      * @type {Number}
      */

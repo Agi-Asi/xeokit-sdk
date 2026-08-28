@@ -2652,7 +2652,7 @@ class Scene extends Component {
      * An {@link Entity} represents an object when {@link Entity#isObject} is ````true````.
      *
      * @param {String[]} ids Array of {@link Entity#id} values.
-     * @param {Number[]} [colorize=(1,1,1)] RGB colorize factors, multiplied by the rendered pixel colors.
+     * @param {Number[]} [colorize=(1,1,1)] RGB colorize factors, multiplied by the rendered pixel colors. Set to ````undefined```` to reset the colorize of the given objects to its initial value.
      * @returns {Boolean} True if any {@link Entity}s were colorized, else false if all updates were redundant and not applied.
      */
     setObjectsColorized(ids, colorize) {
@@ -2667,7 +2667,7 @@ class Scene extends Component {
      * An {@link Entity} represents an object when {@link Entity#isObject} is ````true````.
      *
      * @param {String[]} ids Array of {@link Entity#id} values.
-     * @param {Number} [opacity=1.0] Opacity factor, multiplied by the rendered pixel alphas.
+     * @param {Number} [opacity=1.0] Opacity factor, multiplied by the rendered pixel alphas. Set to ````undefined```` to reset the opacity of the given objects to its initial value.
      * @returns {Boolean} True if any {@link Entity}s changed opacity, else false if all updates were redundant and not applied.
      */
     setObjectsOpacity(ids, opacity) {

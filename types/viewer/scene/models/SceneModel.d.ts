@@ -454,9 +454,11 @@ export declare class SceneModel extends Component {
      *
      * Each element of the color is in range ````[0..1]````.
      *
+     * Set to ````undefined```` to reset the colorize to its initial value (no colorize).
+     *
      * @type {number[]}
      */
-    set colorize(colorize: number[]);
+    set colorize(colorize: number[] | undefined);
 
     /**
      * Gets this SceneModel's opacity factor.
@@ -472,9 +474,11 @@ export declare class SceneModel extends Component {
      *
      * This is a factor in range ````[0..1]```` which multiplies by the rendered fragment alphas.
      *
+     * Set to ````undefined```` to reset the opacity to its initial value (fully opaque).
+     *
      * @type {number}
      */
-    set opacity(opacity: number);
+    set opacity(opacity: number | undefined);
 
     /**
      * Gets if this SceneModel casts a shadow.

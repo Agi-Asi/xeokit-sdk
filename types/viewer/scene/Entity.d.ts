@@ -291,10 +291,12 @@ export declare abstract class Entity {
    *
    * Each element of the color is in range ````[0..1]````.
    *
+   * Set to ````undefined```` to reset the colorize to its initial value (no colorize).
+   *
    * @type {Number[]}
    * @abstract
    */
-  set colorize(arg: number[]);
+  set colorize(arg: number[] | undefined);
 
   /**
    * Gets the Entity's RGB colorize color, multiplies by the Entity's rendered fragment colors.
@@ -311,10 +313,12 @@ export declare abstract class Entity {
    *
    * This is a factor in range ````[0..1]````.
    *
+   * Set to ````undefined```` to reset the opacity to its initial value (fully opaque).
+   *
    * @type {Number}
    * @abstract
    */
-  set opacity(arg: number);
+  set opacity(arg: number | undefined);
 
   /**
    * Gets the Entity's opacity factor.
